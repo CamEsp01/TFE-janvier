@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <title>L'univers de The vampire Diaries</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="description" content="">
+    <!-- Meta Partage -->
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@camille-espert">
+    <meta name="twitter:creator" content="@camille-espert">
+    <meta name="twitter:title" content="TFE - Camille Espert - HEAJ">
+    <meta name="twitter:description" content="TFE de Camille Espert - 2026">
+
+    <!-- Twitter summary card with large image must be at least 280x150px -->
+    <meta name="twitter:image" content="https://i.postimg.cc/Y0bpwmGS/metta.png">
+
+    <!-- Open Graph data -->
+    <meta property="og:site_name" content="TFE">
+    <meta property="og:title" content="TFE - Camille Espert - HEAJ">
+    <meta property="og:description" content="TFE de Camille Espert - 2026">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.camille-espert.be">
+    <meta property="og:image" content="https://i.postimg.cc/Y0bpwmGS/metta.png">
+    <meta property="og:image:width" content="1800">
+    <meta property="og:image:height" content="945">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.ico">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="styles/app.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Overpass:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="scripts/arbres.js" defer></script>
+
+</head>
+
+<body class="no-scroll">
+
+    <header>
+
+        <div class="logo__tvd">
+            <a href="index.html">
+                <img src="assets/images/TVD_logo.svg" alt="Logo The Vampire Diaries">
+            </a>
+        </div>
+
+        <nav class="menu">
+
+            <div class="menu__burger" id="burger">
+                <span class="menu__burger__line menu__burger__line--1"></span>
+                <span class="menu__burger__line menu__burger__line--2"></span>
+                <span class="menu__burger__cross">✕</span>
+            </div>
+
+            <ul class="menu__ul" id="menuList">
+                <li class="menu__el"><a href="index.html">Accueil</a></li>
+                <li class="menu__el menu__el--active"><a href="arbres.html">Arbre des connexions</a></li>
+                <li class="menu__el"><a href="especes.html">Espèces Surnaturelles</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <div class="scene">
+
+            <div class="scene__canvas">
+                <canvas id="treeCanvas" tabindex="0"></canvas>
+            </div>
+
+        </div>
+
+        <div id="fadeOverlay" aria-hidden="true"></div>
+
+        <div class="navswitch" role="group" aria-label="Basculer entre relations familiales et amoureuses">
+
+            <button class="navswitch__btn navswitch__btn--family active" id="filter-love" type="button">
+                Relations Amoureuses
+            </button>
+
+            <span class="navswitch__arrow" aria-hidden="true">
+                <svg class="navswitch__arrowIcon" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
+                    <path d="M7 7L2 12l5 5M17 7l5 5-5 5M2 12h20" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </span>
+
+            <button class="navswitch__btn navswitch__btn--love" id="filter-family" type="button">
+                Relations Familiales
+            </button>
+
+        </div>
+
+        <div class="modal hidden" id="characterModal" aria-hidden="true">
+            <div class="background__fixed"></div>
+            <div class="modal__backdrop" id="modalBackdrop"></div>
+
+            <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+                <div class="modal__topbar">
+                    <button class="modal__back" id="modalBack" aria-label="Retour">←</button>
+                </div>
+
+                <div class="modal__grid">
+
+                    <div class="modal__content" id="modalContent">
+                        <div class="modal__view modal__view--character is-active" id="modalViewCharacter">
+                            <h2 class="modal__title" id="modalTitle">Nom</h2>
+                            <img class="modal__underline" src="assets/images/ligne_doree.svg" alt="Ligne dorée">
+
+                            <div class="modal__text" id="modalText"></div>
+
+                            <div class="modal__seasons" id="modalSeasonsWrap">
+                                <h3 class="modal__seasonsLabel" id="modalSeasonsLabel">Saison</h3>
+                                <div class="modal__seasonsList" id="modalSeasons"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal__media">
+                        <div class="modal__mediaInner">
+                            <img id="modalImage" class="modal__img" src="assets/images/elena.webp" alt="Image du personnage">
+                        </div>
+                    </div>
+
+                    <div class="modal__arrow">↓</div>
+
+                    <div class="modal__relations" id="modalRelationsWrap" role="region" aria-label="Relations">
+                        <h2 class="modal__sectionTitle">Relations</h2>
+                        <img class="modal__underline" src="assets/images/ligne_doree.svg" alt="Ligne dorée">
+
+                        <div class="modal__relGroup" id="modalRelGroupFamily">
+                            <h3 class="modal__relLabel">Familiales</h3>
+                            <div class="modal__relGrid" id="modalRelFamily"></div>
+                        </div>
+
+                        <div class="modal__relGroup" id="modalRelGroupLove">
+                            <h3 class="modal__relLabel">Amoureuses</h3>
+                            <div class="modal__relGrid" id="modalRelLove"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="player" role="group" aria-label="Contrôle musique">
+            <button class="player__btn" id="musicBtn" type="button" aria-pressed="false"
+                aria-label="Activer la musique">
+                ♪
+            </button>
+
+            <audio id="bgMusic" loop preload="auto">
+                <source src="assets/audio/TVD_SONG.mp4" type="audio/mp4">
+                <source src="assets/audio/TVD_SONG.m4a" type="audio/mp4">
+                <source src="assets/audio/TVD_SONG.mp3" type="audio/mpeg">
+                <source src="assets/audio/TVD_SONG.ogg" type="audio/ogg">
+            </audio>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

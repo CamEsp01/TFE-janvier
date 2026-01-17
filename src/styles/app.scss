@@ -1,0 +1,48 @@
+@import "components/_header";
+@import "components/_section";
+@import "components/_footer";
+@import "components/_canvas";
+@import "components/_species";
+@import "components/_credits";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Overpass", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  line-height: 1.5;
+  font-size: 18px;
+  background: url(../assets/images/background_florale.webp);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #ffffff;
+}
+
+body.menu-open .logo__tvd {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+html.noScroll,
+body.noScroll {
+  height: 100%;
+  overflow: hidden;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  overflow-x: hidden;
+}

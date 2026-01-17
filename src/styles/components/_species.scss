@@ -1,0 +1,383 @@
+.especes__wall {
+    padding: 0 20px 80px 20px;
+}
+
+.especes__grid {
+    list-style: none;
+    display: grid;
+    padding: 0;
+    margin: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    .especes__item--pos-1,
+    .especes__item--pos-2,
+    .especes__item--pos-3,
+    .especes__item--pos-4,
+    .especes__item--pos-5,
+    .especes__item--pos-6 {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .especes__frame {
+        width: 100%;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+        position: relative;
+        display: grid;
+        pointer-events: none;
+        place-items: center;
+        text-decoration: none;
+        aspect-ratio: 1 / 1;
+        transform: translateZ(0);
+        transition: transform 0.25s ease, filter 0.25s ease;
+        filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+
+        &:hover {
+            transform: translateY(-6px) scale(1.02);
+            filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.62));
+        }
+
+        .especes__portrait {
+            width: 64%;
+            height: 78%;
+            pointer-events: auto;
+            object-fit: cover;
+            user-select: none;
+        }
+
+        .especes__figure {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .especes__name {
+            margin: 0;
+            font-family: "Overpass", sans-serif;
+            color: #e6c28b;
+            text-align: center;
+            font-size: 1rem;
+        }
+    }
+}
+
+#speModalImg.is-loading {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#speModalImg {
+    opacity: 1;
+    transition: opacity .2s ease;
+}
+
+.speModal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow-y: auto;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    &--open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(6px);
+    }
+
+    &__dialog {
+        position: relative;
+        z-index: 1;
+        width: 100vw;
+        height: auto;
+        overflow: visible;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        min-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background-image: url("../assets/images/background_florale.webp");
+        background-size: cover;
+        background-position: top center;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+        padding: 40px 40px 40px;
+    }
+
+    &__back {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        border: none;
+        background: transparent;
+        font-family: "MedievalSharp", serif;
+        color: #fff;
+        font-size: 34px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 6px 8px;
+        transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            transform: translateX(-2px);
+            color: #e6c28b;
+        }
+    }
+
+    &__layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        align-items: start;
+        margin-top: 80px;
+    }
+
+    &__text {
+        margin-top: 0;
+    }
+
+    &__title {
+        font-family: "MedievalSharp", serif;
+        font-size: 41px;
+        color: #fff;
+    }
+
+    &__body {
+        margin: 40px 0 0 0;
+
+        p {
+            font-family: "Overpass", sans-serif;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.55;
+            margin: 0 0 14px 0;
+            max-width: none;
+        }
+    }
+
+    &__media {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    &__img {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        object-fit: cover;
+    }
+}
+
+.speModal__title,
+.speModal__body,
+.speModal__img {
+    opacity: 1;
+    transition: opacity .2s ease;
+}
+
+.speModal__title.is-loading,
+.speModal__body.is-loading,
+.speModal__img.is-loading {
+    opacity: 0;
+}
+
+@media (min-width: 600px) {
+    .speModal {
+        &__dialog {
+            padding: 40px 80px 40px;
+        }
+    }
+}
+
+@media (min-width: 800px) {
+    .speModal {
+        &__dialog {
+            padding: 40px 120px 40px;
+        }
+
+        &__img {
+            max-width: 520px;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+
+    .especes__grid {
+        grid-template-columns: repeat(8, 1fr);
+        grid-auto-rows: 64px;
+        gap: 18px;
+
+        .especes__item--pos-1 {
+            grid-column: 1 / span 4;
+            grid-row: 1 / span 4;
+        }
+
+        .especes__item--pos-2 {
+            grid-column: 6 / span 3;
+            grid-row: 2 / span 3;
+        }
+
+        .especes__item--pos-3 {
+            grid-column: 4 / span 3;
+            grid-row: 6 / span 3;
+        }
+
+        .especes__item--pos-4 {
+            grid-column: 6 / span 3;
+            grid-row: 8 / span 4;
+        }
+
+        .especes__item--pos-5 {
+            grid-column: 1 / span 3;
+            grid-row: 8 / span 3;
+        }
+
+        .especes__item--pos-6 {
+            grid-column: 3 / span 4;
+            grid-row: 12 / span 6;
+        }
+    }
+}
+
+@media (min-width: 1000px) {
+
+    .especes__wall {
+        padding: 0 40px 120px 40px;
+    }
+
+    .especes__grid {
+        grid-template-columns: repeat(12, 1fr);
+        grid-auto-rows: 80px;
+        gap: 20px;
+
+        .especes__item--pos-1 {
+            grid-column: 1 / span 4;
+            grid-row: 1 / span 4;
+        }
+
+        .especes__item--pos-2 {
+            grid-column: 8 / span 3;
+            grid-row: 2 / span 3;
+        }
+
+        .especes__item--pos-3 {
+            grid-column: 6 / span 3;
+            grid-row: 6 / span 3;
+        }
+
+        .especes__item--pos-4 {
+            grid-column: 10 / span 3;
+            grid-row: 8 / span 4;
+        }
+
+        .especes__item--pos-5 {
+            grid-column: 2 / span 3;
+            grid-row: 9 / span 3;
+        }
+
+        .especes__item--pos-6 {
+            grid-column: 5 / span 4;
+            grid-row: 11 / span 6;
+        }
+    }
+
+    .speModal {
+        &__dialog {
+            padding: 80px 80px;
+            min-height: 100vh;
+            display: grid;
+            align-items: center;
+        }
+
+        &__layout {
+            max-width: 880px;
+            margin-inline: auto;
+            grid-template-columns: 1fr 0.85fr;
+            gap: 40px;
+            margin-top: 0;
+        }
+
+        &__text {
+            margin-top: 0;
+        }
+
+        &__title {
+            font-size: 45px;
+        }
+
+        &__body {
+            margin-top: 24px;
+
+            p {
+                max-width: 62ch;
+            }
+        }
+
+        &__media {
+            justify-content: flex-end;
+            align-items: start;
+        }
+
+        &__img {
+            width: min(520px, 100%);
+            max-height: calc(100vh - 160px);
+            height: auto;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        &__back {
+            top: 24px;
+            left: 24px;
+            z-index: 3;
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    .speModal {
+        &__text {
+            margin-top: 80px;
+        }
+
+        &__img {
+            width: 500px;
+        }
+
+        &__layout {
+            max-width: 1200px;
+        }
+    }
+}
+
+@media (min-width: 1600px) {
+    .especes__grid {
+        .especes__frame {
+            .especes__portrait {
+                width: 44%;
+                height: 56%;
+            }
+        }
+    }
+}

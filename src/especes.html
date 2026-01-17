@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <title>L'univers de The vampire Diaries</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="description" content="">
+    <!-- Meta Partage -->
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@camille-espert">
+    <meta name="twitter:creator" content="@camille-espert">
+    <meta name="twitter:title" content="TFE - Camille Espert - HEAJ">
+    <meta name="twitter:description" content="TFE de Camille Espert - 2026">
+
+    <!-- Twitter summary card with large image must be at least 280x150px -->
+    <meta name="twitter:image" content="https://i.postimg.cc/Y0bpwmGS/metta.png">
+
+    <!-- Open Graph data -->
+    <meta property="og:site_name" content="TFE">
+    <meta property="og:title" content="TFE - Camille Espert - HEAJ">
+    <meta property="og:description" content="TFE de Camille Espert - 2026">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.camille-espert.be">
+    <meta property="og:image" content="https://i.postimg.cc/Y0bpwmGS/metta.png">
+    <meta property="og:image:width" content="1800">
+    <meta property="og:image:height" content="945">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.ico">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="styles/app.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Overpass:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Smooth scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.0/bundled/lenis.js"></script>
+
+    <script src="scripts/especes.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class="header__index">
+
+        <div class="logo__tvd">
+
+            <a href="index.html">
+                <img src="assets/images/TVD_logo.svg" alt="Logo The Vampire Diaries">
+            </a>
+
+        </div>
+
+        <nav class="menu">
+
+            <div class="menu__burger" id="burger">
+
+                <span class="menu__burger__line menu__burger__line--1"></span>
+                <span class="menu__burger__line menu__burger__line--2"></span>
+                <span class="menu__burger__cross">✕</span>
+
+            </div>
+
+            <ul class="menu__ul" id="menuList">
+                <li class="menu__el"><a href="index.html">Accueil</a></li>
+                <li class="menu__el"><a href="arbres.html">Arbre des connexions</a></li>
+                <li class="menu__el menu__el--active"><a href="especes.html">Espèces Surnaturelles</a></li>
+            </ul>
+
+        </nav>
+
+        <div class="overlay" id="menuOverlay"></div>
+
+        <h1 class="title title--big title--big__spe">
+            Les espèces <span class="gold">surnaturelles</span>
+        </h1>
+
+        <div class="arrow">↓</div>
+
+    </header>
+
+    <main>
+
+        <div class="especes__wall" role="region" aria-label="especesTitle">
+            <ul class="especes__grid">
+
+                <li class="especes__item especes__item--pos-1">
+                    <a class="especes__frame especes__frame--md" href="#speModal" data-espece="loups"
+                        aria-label="Découvrir : Loups-garous">
+                        <figure class="especes__figure">
+                            <img class="especes__portrait" src="assets/images/loupgarou.webp"
+                                alt="Portrait Loups-garous">
+                            <figcaption class="especes__name">Loups-garous</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="especes__item especes__item--pos-2">
+                    <a class="especes__frame especes__frame--sm" href="#speModal" data-espece="hybrides"
+                        aria-label="Découvrir : Hybrides">
+                        <figure class="especes__figure">
+                            <img class="especes__portrait" src="assets/images/hybride.webp" alt="Portrait Hybrides">
+                            <figcaption class="especes__name">Hybrides</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="especes__item especes__item--pos-3">
+                    <a class="especes__frame especes__frame--sm" href="#speModal" data-espece="sorciers"
+                        aria-label="Découvrir : Sorciers">
+                        <figure class="especes__figure">
+                            <img class="especes__portrait" src="assets/images/sorcier.webp" alt="Portrait Sorciers">
+                            <figcaption class="especes__name">Sorciers</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="especes__item especes__item--pos-4">
+                    <a class="especes__frame especes__frame--md" href="#speModal" data-espece="doppelgangers"
+                        aria-label="Découvrir : Doppelgängers">
+                        <figure class="especes__figure">
+                            <img class="especes__portrait" src="assets/images/doppelganger.webp"
+                                alt="Portrait Doppelgängers">
+                            <figcaption class="especes__name">Doppelgängers</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="especes__item especes__item--pos-5">
+                    <a class="especes__frame especes__frame--sm" href="#speModal" data-espece="chasseurs"
+                        aria-label="Découvrir : Chasseurs">
+                        <figure class="especes__figure">
+                            <img class="especes__portrait" src="assets/images/chasseur.webp" alt="Portrait Chasseurs">
+                            <figcaption class="especes__name">Chasseurs</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+                <li class="especes__item especes__item--pos-6">
+                    <a class="especes__frame especes__frame--xl" href="#speModal" data-espece="vampires"
+                        aria-label="Découvrir : Vampires">
+                        <figure class="especes__figure">
+                            <img class="especes__portrait" src="assets/images/vampire.webp" alt="Portrait Vampires">
+                            <figcaption class="especes__name">Vampires</figcaption>
+                        </figure>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="speModal" id="speModal" aria-hidden="true">
+            <div class="speModal__overlay" data-close="true"></div>
+
+            <div class="speModal__dialog" role="dialog" aria-modal="true" aria-labelledby="speModalTitle">
+                <button class="speModal__back" type="button" aria-label="Retour" data-close="true">←</button>
+
+                <div class="speModal__layout">
+                    <div class="speModal__text">
+                        <h2 class="speModal__title" id="speModalTitle">
+                            <span class="speModal__titleUnderline" id="speModalTitleText">Titre</span>
+                        </h2>
+                        <img class="modal__underline" src="assets/images/ligne_doree.svg" alt="Ligne dorée">
+
+                        <div class="speModal__body" id="speModalBody">
+                            <p>Texte…</p>
+                        </div>
+                    </div>
+
+                    <figure class="speModal__media">
+                        <img class="speModal__img" id="speModalImg" src="assets/images/elena.webp" alt="">
+                    </figure>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer__block">
+
+            <p class="footer__signature">Camille Espert 2025–2026</p>
+
+            <div class="footer__credits">
+
+                <a href="credits.html" class="btn btn__footer">
+                    Crédits
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
