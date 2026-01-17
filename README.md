@@ -23,3 +23,4 @@
 
 Not intended to be used in production since minification as been disabled.  
 For school project purpose only.
+# TFE-janvier
